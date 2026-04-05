@@ -91,12 +91,30 @@ export interface AgentStatusResponse {
   error?: string;
   created_at?: string;
   completed_at?: string;
+  agent_type?: string;
+  agent_label?: string;
+}
+
+export interface SmartTaskPayload {
+  task: string;
+  agent_type?: string;
+}
+
+export interface SmartTaskResponse {
+  task_id: string;
+  status: string;
+  message: string;
+  agent_type?: string;
 }
 
 export const api = {
   /** POST /run-task — submit a multi-agent task */
   runTask: (payload: RunTaskPayload) =>
     request<RunTaskResponse>('POST', '/run-task', payload),
+
+  /** POST /smart-task — Head Router routes to one of 20 specialists */
+  smartTask: (payload: SmartTaskPayload) =>
+    request<SmartTaskResponse>('POST', '/smart-task', payload),
 
   /** GET /agent-status/:id — poll task result */
   getTaskStatus: (taskId: string) =>
